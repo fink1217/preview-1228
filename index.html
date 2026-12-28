@@ -11,7 +11,7 @@ input{background:#fff;color:inherit}button{background:#2b2f32;color:#fff;cursor:
   const form = document.querySelector('form'), box = document.querySelector('#k'), say = t => { document.querySelector('#s').textContent = t; };
   const salt = Uint8Array.from(atob('dhmv8UDOw1L8QNhUJUdwIg=='), c => c.charCodeAt(0)), store = {get() { try { return sessionStorage.getItem('k7619af'); } catch { return null; } }, set(v) { try { sessionStorage.setItem('k7619af', v); } catch {} }};
   if (!window.crypto || !crypto.subtle) return say('這個瀏覽器太舊，請改用 Chrome 或 Safari 打開。');
-  const load = fetch(page + '.bin?e52671').then(r => { if (!r.ok) throw 0; return r.arrayBuffer(); }); load.catch(() => {});
+  const load = fetch(page + '.bin?6350ba').then(r => { if (!r.ok) throw 0; return r.arrayBuffer(); }); load.catch(() => {});
   const open = async raw => {
     const k = await crypto.subtle.importKey('raw', raw, 'AES-GCM', false, ['decrypt']); let data;
     try { data = await load; } catch { return '下載失敗，請重新整理。'; }
