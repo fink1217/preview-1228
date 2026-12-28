@@ -9,9 +9,9 @@ input{background:#fff;color:inherit}button{background:#2b2f32;color:#fff;cursor:
 (async () => {
   const page = Math.min(5, Math.max(1, parseInt(new URLSearchParams(location.search).get('p')) || 1));
   const form = document.querySelector('form'), box = document.querySelector('#k'), say = t => { document.querySelector('#s').textContent = t; };
-  const salt = Uint8Array.from(atob('0MvYm42/4P3NcHkLjXKttg=='), c => c.charCodeAt(0)), store = {get() { try { return sessionStorage.getItem('kd0cbd8'); } catch { return null; } }, set(v) { try { sessionStorage.setItem('kd0cbd8', v); } catch {} }};
+  const salt = Uint8Array.from(atob('qpExmibj7S0cMQ3b1QENTQ=='), c => c.charCodeAt(0)), store = {get() { try { return sessionStorage.getItem('kaa9131'); } catch { return null; } }, set(v) { try { sessionStorage.setItem('kaa9131', v); } catch {} }};
   if (!window.crypto || !crypto.subtle) return say('這個瀏覽器太舊，請改用 Chrome 或 Safari 打開。');
-  const load = fetch(page + '.bin?d0cbd8').then(r => { if (!r.ok) throw 0; return r.arrayBuffer(); }); load.catch(() => {});
+  const load = fetch(page + '.bin?aa9131').then(r => { if (!r.ok) throw 0; return r.arrayBuffer(); }); load.catch(() => {});
   const open = async raw => {
     const k = await crypto.subtle.importKey('raw', raw, 'AES-GCM', false, ['decrypt']); let data;
     try { data = await load; } catch { return '下載失敗，請重新整理。'; }
