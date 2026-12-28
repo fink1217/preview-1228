@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
+<title>請輸入密碼</title>
+<style>body{margin:0;min-height:100svh;display:grid;place-items:center;background:#d9dad9;color:#1d2022;font:400 18px/1.6 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif}
+form{width:min(88vw,360px);display:grid;gap:13px}label{font-size:28px;font-weight:700}input,button{height:56px;border:0;border-radius:28px;font:inherit;padding:0 26px;width:100%;box-sizing:border-box}
+input{background:#fff;color:inherit}button{background:#2b2f32;color:#fff;cursor:pointer}button:disabled{opacity:.6}p{margin:0;min-height:1.6em}:focus-visible{outline:3px solid #1f5fd6;outline-offset:2px}[hidden]{display:none}</style>
+<form hidden><label for="k">請輸入密碼</label><input id="k" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="go"><button>打開</button></form><p id="s" role="status"></p>
+<script>
+(async () => {
+  const page = Math.min(5, Math.max(1, parseInt(new URLSearchParams(location.search).get('p')) || 1));
+  const form = document.querySelector('form'), box = document.querySelector('#k'), say = t => { document.querySelector('#s').textContent = t; };
+  const salt = Uint8Array.from(atob('12/oHe8YJgfsP4duvb1oBg=='), c => c.charCodeAt(0)), store = {get() { try { return sessionStorage.getItem('kd76fe8'); } catch { return null; } }, set(v) { try { sessionStorage.setItem('kd76fe8', v); } catch {} }};
+  if (!window.crypto || !crypto.subtle) return say('這個瀏覽器太舊，請改用 Chrome 或 Safari 打開。');
+  const load = fetch(page + '.bin').then(r => { if (!r.ok) throw 0; return r.arrayBuffer(); }); load.catch(() => {});
+  const open = async raw => {
+    const k = await crypto.subtle.importKey('raw', raw, 'AES-GCM', false, ['decrypt']); let data;
+    try { data = await load; } catch { return '下載失敗，請重新整理。'; }
+    let plain; try { plain = await crypto.subtle.decrypt({name: 'AES-GCM', iv: new Uint8Array(data, 0, 12)}, k, new Uint8Array(data, 12)); } catch { return '密碼不對，請再試一次。'; }
+    const n = new DataView(plain).getUint32(0, true), {mark, files} = JSON.parse(new TextDecoder().decode(new Uint8Array(plain, 4, n))), made = [];
+    const text = f => new TextDecoder().decode(new Uint8Array(plain, 4 + n + f.at, f.size)).replace(new RegExp(mark + '(\\d+)@@', 'g'), (m, i) => url(+i));
+    const url = i => made[i] ??= URL.createObjectURL(new Blob([files[i].code ? text(files[i]) : new Uint8Array(plain, 4 + n + files[i].at, files[i].size)], {type: files[i].type}));
+    const html = text(files[0]); store.set(btoa(String.fromCharCode(...raw))); document.open(); document.write(html); document.close(); return '';
+  };
+  const old = store.get(); if (old) { say('打開中…'); const bad = await open(Uint8Array.from(atob(old), c => c.charCodeAt(0))); if (!bad) return; say(''); }
+  form.hidden = false; box.focus();
+  form.addEventListener('submit', async e => {
+    e.preventDefault(); const b = form.querySelector('button'); b.disabled = true; say('打開中…');
+    const base = await crypto.subtle.importKey('raw', new TextEncoder().encode(box.value.toLowerCase().replace(/[^a-z0-9]/g, '')), 'PBKDF2', false, ['deriveBits']);
+    const bad = await open(new Uint8Array(await crypto.subtle.deriveBits({name: 'PBKDF2', salt, iterations: 600000, hash: 'SHA-256'}, base, 256))); if (bad) { say(bad); b.disabled = false; box.select(); }
+  });
+})();
+</script></html>
